@@ -1,0 +1,31 @@
+[tasks]
+coverage
+bounded
+induction
+
+[options]
+coverage:
+mode cover
+depth 25
+
+bounded:
+mode bmc
+depth 256
+skip  255
+
+induction:
+mode prove
+depth 10
+--
+
+[engines]
+smtbmc boolector
+
+[files]
+./lab2_tb_formal.sv
+../src/lab2_top.sv
+../src/seven_seg_dec.sv
+
+[script]
+read_verilog -sv lab2_tb_formal.sv lab2_top.sv seven_seg_dec.sv
+prep -top lab2_tb_formal
