@@ -23,12 +23,12 @@ module lab2_top #(parameter P = 42, parameter CNT_WIDTH = 24) (
     logic preClk, clk;
     HSOSC osc (.CLKHFPU(1'b1), .CLKHFEN(1'b1), .CLKHF(preClk));
     always_ff @(posedge preClk, negedge rstn) begin
-        if (~rstn) count = CNT_WIDTH'b0;
+        if (~rstn) count = {CNT_WIDTH{1'b0}};
         else begin
-            count = count + P;
+            count = count + P[CNT_WIDTH-1:0];
         end
     end
-    assign clk = count[CNT_WIDTH-1]
+    assign clk = count[CNT_WIDTH-1];
 `endif
     
     always @(posedge clk) sel <= ~sel;
