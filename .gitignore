@@ -16,4 +16,4 @@ impl*/
 ._Real_._Math_.vhd
 
 # SymbiYosys Files
-./fpga/formal/lab2_formal/*
+./fpga/formal/lab2_formal*
