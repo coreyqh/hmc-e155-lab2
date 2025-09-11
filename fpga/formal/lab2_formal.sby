@@ -1,7 +1,7 @@
 [tasks]
 coverage
 bounded
-induction
+bughunt
 
 [options]
 coverage:
@@ -10,12 +10,12 @@ depth 25
 
 bounded:
 mode bmc
-depth 256
-skip  255
+depth 30
 
-induction:
-mode prove
-depth 10
+bughunt:
+mode bmc
+depth 1000
+skip 999
 --
 
 [engines]
