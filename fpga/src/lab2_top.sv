@@ -10,7 +10,7 @@ module lab2_top #(parameter P = 42, parameter CNT_WIDTH = 24) (
     input  logic [3:0] s0, s1,
     output logic [4:0] sum,
     output logic [6:0] seg,
-    output logic       p0, p1
+    output logic       pwr0, pwr1
 );
 
     logic                 sel;
@@ -31,7 +31,10 @@ module lab2_top #(parameter P = 42, parameter CNT_WIDTH = 24) (
     assign clk = count[CNT_WIDTH-1];
 `endif
     
-    always @(posedge clk) sel <= ~sel;
+    always @(posedge clk, negedge rstn) begin
+       if (~rstn) sel <= 1'b0; 
+       else       sel <= ~sel;
+    end
 
     assign sMuxed = sel ? s1 : s0;
     assign preSum = s0 + s1;
@@ -47,7 +50,7 @@ module lab2_top #(parameter P = 42, parameter CNT_WIDTH = 24) (
         end
     end
 
-    assign p0 = sel;
-    assign p1 = ~sel;
+    assign pwr0 = ~sel;
+    assign pwr1 = sel;
 
 endmodule
