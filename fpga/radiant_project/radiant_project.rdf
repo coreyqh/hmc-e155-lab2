@@ -9,7 +9,13 @@
         <Source name="../src/seven_seg_dec.sv" type="Verilog" type_short="Verilog">
             <Options VerilogStandard="System Verilog"/>
         </Source>
+        <Source name="../sim/lab2_tb_sim.sv" type="Verilog" type_short="Verilog" syn_sim="SimOnly">
+            <Options VerilogStandard="System Verilog"/>
+        </Source>
         <Source name="pinout.pdc" type="Physical Constraints File" type_short="PDC">
+            <Options/>
+        </Source>
+        <Source name="sim/sim.spf" type="Simulation Project File" type_short="SPF">
             <Options/>
         </Source>
         <Source name="source/impl_1.xcf" type="Programming Project File" type_short="Programming">
